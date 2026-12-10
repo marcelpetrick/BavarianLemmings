@@ -16,7 +16,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 [![Vite](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/BavarianLemmings/dev/vite?label=Vite&logo=vite&logoColor=white&color=646cff)](https://vite.dev/)
 [![Vitest](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/BavarianLemmings/dev/vitest?label=Vitest&logo=vitest&logoColor=white&color=6e9f18)](https://vitest.dev/)
 [![Playwright](https://img.shields.io/github/package-json/dependency-version/marcelpetrick/BavarianLemmings/dev/@playwright/test?label=Playwright&logo=playwright&color=2ead33)](https://playwright.dev/)
-[![Coverage gate ≥95%](https://img.shields.io/badge/coverage%20gate-%E2%89%A595%25-brightgreen)](vite.config.ts)
+[![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FBavarianLemmings%2Fbadges%2Fcoverage-lines.json)](https://github.com/marcelpetrick/BavarianLemmings/actions/workflows/pages.yml)
+[![Branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FBavarianLemmings%2Fbadges%2Fcoverage-branches.json)](https://github.com/marcelpetrick/BavarianLemmings/actions/workflows/pages.yml)
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-5fa04e.svg?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 
 An homage to **Lemmings**, the 1991 DOS game, running natively in the browser (Firefox and Chrome).
@@ -167,6 +168,7 @@ GitHub workflows:
 | [`scripts/docker-smoke.sh`](scripts/docker-smoke.sh) | Build the Docker image, run it, check index, JS asset, WAV MIME type and the game start; pipeline step with `BL_DOCKER=1` |
 | [`scripts/gantt.mjs`](scripts/gantt.mjs) | Generate the roadmap Gantt chart in docs/plan.md from the task list (`--write`, `--check`) |
 | [`scripts/check-plan.mjs`](scripts/check-plan.mjs) | Fail if a docs/vision.md ID has no docs/plan.md task; `--summary` prints done/open per milestone |
+| [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs) | Write the measured line and branch coverage as badge files into the Pages site (Pages workflow) |
 | [`tests/tools/render-levels.test.ts`](tests/tools/render-levels.test.ts) | Render levels to PNG in node (real colours and sprites) into `.tools/level-previews/`; `npm run levels:preview`, filter with `BL_LEVEL=fun-05`, options `BL_SCALE=3`, `BL_GRID=40`, `BL_THEME=bavarian` |
 | [`tests/tools/retime-replays.test.ts`](tests/tools/retime-replays.test.ts) | After a rule change in `src/sim`, move each replay click to the tick where its lemming stands where it stood under the old rules; `BL_RETIME=fun-05 BL_OLD_SRC=/tmp/old-rules/src npm run replays:retime` (steps in the file header) |
 | same file, `npm run pieces:gallery` | Render every terrain shape and piece in every style to `docs/terrain-pieces.png` ([docs/terrain-pieces.md](docs/terrain-pieces.md)) |

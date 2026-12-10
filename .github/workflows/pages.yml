@@ -37,6 +37,8 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Local pipeline (lint, tests, build, e2e)
         run: ./localPipeline.sh --noRun
+      - name: Coverage badges into the site (measured by the pipeline above)
+        run: node scripts/coverage-badges.mjs coverage/coverage-summary.json dist/badges
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
