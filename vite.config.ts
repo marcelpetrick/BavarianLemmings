@@ -6,7 +6,14 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   // Relative asset paths, so the same build works under /BavarianLemmings/ on GitHub Pages and at / in nginx.
   base: './',
-  build: { target: 'es2022' },
+  build: {
+    target: 'es2022',
+    // The pixel-art sprite tables are large static data; a separate chunk keeps both files under
+    // Vite's 500 kB warning. Both load at start (no lazy loading), so behaviour does not change.
+    rolldownOptions: {
+      output: { codeSplitting: { groups: [{ name: 'sprites', test: /src[\\/]render[\\/]sprites[\\/]/ }] } },
+    },
+  },
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
