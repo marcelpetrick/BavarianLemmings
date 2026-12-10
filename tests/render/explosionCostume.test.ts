@@ -31,6 +31,8 @@ describe('explosion costume pixels', () => {
         explode(state, lemming);
         expect(state.events[0]?.lemmingId).toBe(id);
         const burst = vi.spyOn(Debris.prototype, 'burst');
+        // react() never draws text: an empty stand-in for the font renderer is enough here.
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
         const renderer = new PlayfieldRenderer(theme, 320, {} as TextRenderer);
         renderer.react(state.events);
         const sprite = lemmingAnimation(theme, 'ohNo', id);
@@ -48,6 +50,8 @@ describe('explosion costume pixels', () => {
 
   it('ignores other events and preserves the primary costume fallback for anonymous events', () => {
     const burst = vi.spyOn(Debris.prototype, 'burst');
+    // react() never draws text: an empty stand-in for the font renderer is enough here.
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
     const renderer = new PlayfieldRenderer(BAVARIAN_THEME, 320, {} as TextRenderer);
     renderer.react([
       { type: 'spawn', x: 10, y: 20 },
