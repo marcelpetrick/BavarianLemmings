@@ -1,6 +1,6 @@
 {
   "name": "bavarian-lemmings",
-  "version": "0.1.103",
+  "version": "0.1.104",
   "private": true,
   "description": "An homage to the 1991 DOS game Lemmings, running natively in the browser, with a Bavarian mode.",
   "license": "GPL-3.0-or-later",
@@ -45,6 +45,7 @@
     "smol-toml": "1.9.1",
     "katex": "0.19.1",
     "minimatch": "11.0.10",
-    "re2js": "2.9.1"
+    "re2js": "2.9.1",
+    "cross-spawn": "7.1.2"
   }
 }
