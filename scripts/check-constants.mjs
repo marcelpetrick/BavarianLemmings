@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * check-constants.mjs: list every original-game constant that is still `unverified` (architecture.md 6.2).
+ * check-constants.mjs: list every original-game constant that is still `unverified` (docs/architecture.md 6.2).
  *
  * The list is the project's fidelity debt: each entry needs a documented DOS source before its
  * status may become `verified` (plan M6.123). Listing is informational; the script fails only when a

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * gantt.mjs: generate the roadmap Gantt chart in plan.md from the task list ("dashboards follow the
+ * gantt.mjs: generate the roadmap Gantt chart in docs/plan.md from the task list ("dashboards follow the
  * data", AGENTS.md). One bar per milestone heading `## Mx: title`:
  * - a milestone with no open task is drawn as done;
  * - an open milestone gets HOURS_PER_TASK hours per open task, chained one after another from the
@@ -10,8 +10,8 @@
  * The chart sits between the markers `<!-- gantt:start -->` and `<!-- gantt:end -->`.
  *
  * Usage:      node scripts/gantt.mjs [--write | --check]
- *               --write  rewrite the chart in plan.md (scripts/commit.sh does this before every commit)
- *               --check  fail when the chart in plan.md is not the generated one (pipeline)
+ *               --write  rewrite the chart in docs/plan.md (scripts/commit.sh does this before every commit)
+ *               --check  fail when the chart in docs/plan.md is not the generated one (pipeline)
  *               (none)   print the generated chart
  * Exit codes: 0 = written, up to date or printed, 1 = out of date (--check) or markers missing
  */
@@ -22,7 +22,7 @@ const HOURS_PER_TASK = 0.3;
 const START = '<!-- gantt:start -->';
 const END = '<!-- gantt:end -->';
 
-const plan = readFileSync('plan.md', 'utf8');
+const plan = readFileSync('docs/plan.md', 'utf8');
 const date = /Last update: (\d{4}-\d{2}-\d{2})/.exec(plan)?.[1] ?? '2026-10-11';
 
 const milestones = [];
@@ -66,17 +66,17 @@ if (!mode) {
 const start = plan.indexOf(START);
 const end = plan.indexOf(END);
 if (start < 0 || end < start) {
-  console.error(`plan.md lacks the markers ${START} and ${END}`);
+  console.error(`docs/plan.md lacks the markers ${START} and ${END}`);
   process.exit(1);
 }
 const updated = `${plan.slice(0, start + START.length)}\n\n${chart}\n\n${plan.slice(end)}`;
 if (mode === '--check') {
   if (updated !== plan) {
-    console.error('the Gantt chart in plan.md is out of date: run node scripts/gantt.mjs --write');
+    console.error('the Gantt chart in docs/plan.md is out of date: run node scripts/gantt.mjs --write');
     process.exit(1);
   }
   console.log('Gantt chart up to date');
 } else {
-  writeFileSync('plan.md', updated);
+  writeFileSync('docs/plan.md', updated);
   console.log('Gantt chart written');
 }

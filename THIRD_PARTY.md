@@ -1,8 +1,8 @@
 # Third-party material
 
 Every asset and every piece of code that is not written by us is listed here, with its licence and
-its source (vision.md X-03). Assets we generate ourselves are not listed; their generator is named in
-the commit that adds them.
+its source (docs/vision.md X-03). Assets we generate ourselves are not listed; their generator is
+named in the commit that adds them.
 
 | Item | Used in | Author | Licence | Source URL | Evidence of licence |
 | --- | --- | --- | --- | --- | --- |

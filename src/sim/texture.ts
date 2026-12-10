@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * Terrain textures (vision V-02, V-07; architecture.md 6.3): which colour slot every terrain pixel
+ * Terrain textures (vision V-02, V-07; docs/architecture.md 6.3): which colour slot every terrain pixel
  * gets. The simulation never reads colours; only the renderer and the replay fingerprint do.
  *
  * The level builder first writes a *hint* per pixel, then `paintTerrain` turns hints into slots:

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * Destructible terrain, one byte of flags and one byte of colour per pixel (architecture.md 6.3).
+ * Destructible terrain, one byte of flags and one byte of colour per pixel (docs/architecture.md 6.3).
  *
  * Coordinates outside the level: left and right of it are solid (lemmings turn at the level edge),
  * above and below it are empty (a lemming falling below the bottom is lost, G-09).
@@ -13,7 +13,7 @@ export const ONE_WAY_LEFT = 4;
 export const ONE_WAY_RIGHT = 8;
 
 /**
- * Colour slots of terrain pixels (architecture.md 6.3). The level builder writes a slot per pixel,
+ * Colour slots of terrain pixels (docs/architecture.md 6.3). The level builder writes a slot per pixel,
  * the theme maps every slot of a terrain style to a colour (render/palettes.ts). 0 is empty.
  * Slots 1 to 7 are one brightness ramp from the outline to the lit top edge; the texture functions
  * step along it for shading.

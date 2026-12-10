@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * The level format (vision L-03, architecture.md 8): a versioned, human-readable JSON record.
+ * The level format (vision L-03, docs/architecture.md 8): a versioned, human-readable JSON record.
  *
  * Terrain is built from our own shapes, drawn in order (later shapes paint over earlier ones, erase
  * shapes cut holes). No original level data is read (vision X-02).

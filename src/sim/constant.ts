@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * Facts about the original game carry their provenance (architecture.md 6.2).
+ * Facts about the original game carry their provenance (docs/architecture.md 6.2).
  *
  * A constant is `unverified` until a documented source confirms it; `scripts/check-constants.mjs`
  * lists every unverified one, so the fidelity debt stays visible.

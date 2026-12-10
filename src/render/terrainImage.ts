@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * Terrain colour slots to RGBA pixels (architecture.md 6.3). Pure, so the browser's TerrainLayer
+ * Terrain colour slots to RGBA pixels (docs/architecture.md 6.3). Pure, so the browser's TerrainLayer
  * and the level preview tool (tests/tools/render-levels.test.ts) share it.
  */
 import { TERRAIN_SLOT_COUNT, type Terrain } from '../sim/terrain';

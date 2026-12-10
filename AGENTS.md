@@ -6,21 +6,21 @@ This file overrides the parent `codingWithGPT/AGENTS.md` where they differ.
 
 | File | Answers | Who changes it |
 | --- | --- | --- |
-| [vision.md](vision.md) | **What** we build: specification list with stable IDs, decisions, open questions, status, "Resume here" | Agents, after every step; owner decisions go into its decision log with the date |
-| [architecture.md](architecture.md) | **How** it is built: decision rule, candidates, choice, module map, formats | Agents, when a structural decision changes, with the reason |
-| [plan.md](plan.md) | **What to do next**: checkable tasks per milestone, Gantt roadmap | Agents: tick tasks in the commit that finishes them, add new tasks before starting them |
+| [docs/vision.md](docs/vision.md) | **What** we build: specification list with stable IDs, decisions, open questions, status, "Resume here" | Agents, after every step; owner decisions go into its decision log with the date |
+| [docs/architecture.md](docs/architecture.md) | **How** it is built: decision rule, candidates, choice, module map, formats | Agents, when a structural decision changes, with the reason |
+| [docs/plan.md](docs/plan.md) | **What to do next**: checkable tasks per milestone, Gantt roadmap | Agents: tick tasks in the commit that finishes them, add new tasks before starting them |
 | [README.md](README.md) | **How to use it**: status, setup, pipeline, scripts, Docker, screenshots | Agents, refreshed whenever a user-visible thing changes (at least once per milestone) |
 
-Start every session by reading the "Resume here" section of `vision.md`, then the open tasks of the
-current milestone in `plan.md`.
+Start every session by reading the "Resume here" section of `docs/vision.md`, then the open
+tasks of the current milestone in `docs/plan.md`.
 
 ## Current phase
 
 **Implementation runs; a playable prototype exists (v0.1.x).** All 30 Fun levels play end to end
 in the browser with mouse and keyboard, both themes, audio, three languages. The open work is in
-`plan.md`: original-layout reconstruction and the three remaining ratings (M6), fidelity checks
+`docs/plan.md`: original-layout reconstruction and the three remaining ratings (M6), fidelity checks
 and final release validation (M7). The owner has delegated the remaining product
-decisions (see the assumptions table in `plan.md`). Ask only for decisions that are really the
+decisions (see the assumptions table in `docs/plan.md`). Ask only for decisions that are really the
 owner's: an irreversible action, a change on shared infrastructure, a real trade-off between
 stated goals.
 
@@ -35,16 +35,17 @@ The owner wants parallel work through subagents. The routine:
 3. The integrator takes each commit onto `main` with `git cherry-pick --no-commit <sha>`, restores
    `package.json` and `package-lock.json`, and commits it with `scripts/commit.sh` (version bump,
    full pipeline, push). One subagent commit gives one `main` commit.
-4. Conflicts in shared files (locale JSON, `plan.md`, `playwright.config.ts`) are resolved by the
+4. Conflicts in shared files (locale JSON, `docs/plan.md`, `playwright.config.ts`) are resolved by the
    integrator, never by force.
 5. `.claude/worktrees/` is ignored by git, ESLint and Prettier. Parallel pipelines get their own
    preview port automatically (`playwright.config.ts`).
 
 ## Mission
 
-Read `vision.md` and understand the goal. Follow `plan.md`, implement everything, make the decisions
-yourself, and keep working until the whole vision is done and the product works. Do not skip
-requirements. When something new is needed, add it to `plan.md` first, then do it.
+Read `docs/vision.md` and understand the goal. Follow `docs/plan.md`, implement everything, make
+the decisions yourself, and keep working until the whole vision is done and the product works.
+Do not skip requirements. When something new is needed, add it to `docs/plan.md` first, then do
+it.
 
 ## Git
 
@@ -98,7 +99,7 @@ with purpose, usage and exit codes, an SPDX header, passes shellcheck, and has a
 
 ## Delivery order
 
-1. The local version works in the browser (M1 to M6 in `plan.md`).
+1. The local version works in the browser (M1 to M6 in `docs/plan.md`).
 2. Then dockerize it (node build stage, nginx serve stage).
 3. GitHub Actions build the Docker image and publish it to **GHCR**.
 4. GitHub Pages deploys the static build (the "Play in browser" badge).
@@ -112,7 +113,7 @@ with purpose, usage and exit codes, an SPDX header, passes shellcheck, and has a
   samples we generate) or has a free licence compatible with the GPL. Each one is recorded in
   `THIRD_PARTY.md` with licence and URL.
 - Community reverse-engineering notes are a reference for **behaviour**. Code from them is only taken
-  under vision.md X-03 (licence checked, attributed, GPL-compatible).
+  under docs/vision.md X-03 (licence checked, attributed, GPL-compatible).
 - The credits screen and the README say: unofficial homage to the 1991 original, not affiliated,
   browser recreation by Marcel Petrick, no original assets, no disassembled code; anyone with a
   concern is asked to contact us so a solution can be found.
@@ -125,7 +126,7 @@ script, style and workflow file; REUSE-compliant (`reuse lint` in the pipeline),
 ## README
 
 - Refreshed from time to time: at least at every milestone and whenever setup, scripts, pipeline or
-  usage change. Its status line matches `plan.md`.
+  usage change. Its status line matches `docs/plan.md`.
 - Disclaimer: unofficial homage, no affiliation with the rights holders of Lemmings.
 - Badges in the style of [AlliumAssault](https://github.com/marcelpetrick/AlliumAssault),
   [myLastFmPlayer](https://github.com/marcelpetrick/myLastFmPlayer) and
@@ -138,7 +139,7 @@ script, style and workflow file; REUSE-compliant (`reuse lint` in the pipeline),
 
 <https://github.com/marcelpetrick/AlliumAssault> is the model for the toolchain, the CI workflows,
 the README and the badges. Check its licence and attribution rules before copying anything
-(vision.md X-03).
+(docs/vision.md X-03).
 
 ## Readability: the flight-manual style
 
@@ -160,10 +161,10 @@ Documents and code are written so that a tired reader at 2 a.m. can act on them 
 1. Run `/reviewBranch` and fix every finding; record them in `review_YYYYMMDD.md` with a status
    per finding (fixed with commit / scheduled / open).
 2. Run `/githubAbout`.
-3. Do a final check against **every** item in `vision.md` (`scripts/check-plan.mjs` plus a manual
+3. Do a final check against **every** item in `docs/vision.md` (`scripts/check-plan.mjs` plus a manual
    pass). Each one is done, or explicitly deferred by the owner.
 4. The full `localPipeline.sh` is green, and GitHub Actions are green.
 5. The Docker image builds, starts and serves the working game.
 6. Everything is pushed and the working tree is clean.
 
-Stop only when the whole `vision.md` is really done and the product works.
+Stop only when the whole `docs/vision.md` is really done and the product works.

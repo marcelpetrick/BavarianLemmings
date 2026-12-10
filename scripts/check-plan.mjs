@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * check-plan.mjs: every specification ID in vision.md is referenced by at least one plan.md task.
+ * check-plan.mjs: every specification ID in docs/vision.md is referenced by at least one docs/plan.md task.
  *
- * An ID is a table row key like `G-01` or `L-01a` in vision.md section 3. Exempt are struck-through
- * IDs (`~~L-05~~`) and MAY items whose text says "Deferred" (plan.md, "How to use this file").
+ * An ID is a table row key like `G-01` or `L-01a` in docs/vision.md section 3. Exempt are struck-through
+ * IDs (`~~L-05~~`) and MAY items whose text says "Deferred" (docs/plan.md, "How to use this file").
  *
  * Usage:      node scripts/check-plan.mjs [--summary]
  *               --summary  also print done/open task counts per milestone
@@ -13,8 +13,8 @@
  */
 import { readFileSync } from 'node:fs';
 
-const vision = readFileSync('vision.md', 'utf8');
-const plan = readFileSync('plan.md', 'utf8');
+const vision = readFileSync('docs/vision.md', 'utf8');
+const plan = readFileSync('docs/plan.md', 'utf8');
 
 const ids = [];
 for (const line of vision.split('\n')) {

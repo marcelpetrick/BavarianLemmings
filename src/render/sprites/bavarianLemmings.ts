@@ -8,7 +8,7 @@ import type { LemmingAnimationName } from './lemmings';
  * The Bavarian lemming (vision V-10): an alpine hat with a feather instead of the green hair, a white
  * shirt with green braces (`C`), brown Lederhosen (`B`), bare knees and brown shoes.
  *
- * Same keys, frame sizes, anchors and frame counts as `LEMMING_ANIMATIONS` (architecture.md 7), so
+ * Same keys, frame sizes, anchors and frame counts as `LEMMING_ANIMATIONS` (docs/architecture.md 7), so
  * the simulation never knows which theme is shown. A test asserts this equality.
  */
 export const BAVARIAN_LEMMING_ANIMATIONS: Readonly<Record<LemmingAnimationName, Animation>> = {

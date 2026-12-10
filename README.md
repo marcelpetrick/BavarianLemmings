@@ -33,13 +33,13 @@ account. Progress and settings stay in your browser.
 > accepted clicks. The skills follow the original more closely: an idle basher swings once,
 > lemmings fall when their ground goes, and water drowns on its surface.
 > Desktop and tablet controls, three languages, both themes, audio and offline play work.
-> The remaining levels are open in [plan.md](plan.md).
+> The remaining levels are open in [docs/plan.md](docs/plan.md).
 >
 > | Document | Answers |
 > | --- | --- |
-> | [vision.md](vision.md) | What: specification list, decisions, status, resume point |
-> | [architecture.md](architecture.md) | How: decision rule, candidates, chosen structure, formats |
-> | [plan.md](plan.md) | What next: checkable tasks per milestone and the Gantt roadmap |
+> | [docs/vision.md](docs/vision.md) | What: specification list, decisions, status, resume point |
+> | [docs/architecture.md](docs/architecture.md) | How: decision rule, candidates, chosen structure, formats |
+> | [docs/plan.md](docs/plan.md) | What next: checkable tasks per milestone and the Gantt roadmap |
 > | [AGENTS.md](AGENTS.md) | Rules for anyone (human or agent) working here |
 
 ## Screenshots
@@ -165,8 +165,8 @@ GitHub workflows:
 | [`scripts/check-translations.mjs`](scripts/check-translations.mjs) | Fail if a translation key is missing in a language or used in code but undefined |
 | [`scripts/screenshot.mjs`](scripts/screenshot.mjs) | Capture both themes and bomber/nuke states (`docs/screenshots/`) from the production build with Playwright; `npm run screenshots` |
 | [`scripts/docker-smoke.sh`](scripts/docker-smoke.sh) | Build the Docker image, run it, check index, JS asset, WAV MIME type and the game start; pipeline step with `BL_DOCKER=1` |
-| [`scripts/gantt.mjs`](scripts/gantt.mjs) | Generate the roadmap Gantt chart in plan.md from the task list (`--write`, `--check`) |
-| [`scripts/check-plan.mjs`](scripts/check-plan.mjs) | Fail if a vision.md ID has no plan.md task; `--summary` prints done/open per milestone |
+| [`scripts/gantt.mjs`](scripts/gantt.mjs) | Generate the roadmap Gantt chart in docs/plan.md from the task list (`--write`, `--check`) |
+| [`scripts/check-plan.mjs`](scripts/check-plan.mjs) | Fail if a docs/vision.md ID has no docs/plan.md task; `--summary` prints done/open per milestone |
 | [`tests/tools/render-levels.test.ts`](tests/tools/render-levels.test.ts) | Render levels to PNG in node (real colours and sprites) into `.tools/level-previews/`; `npm run levels:preview`, filter with `BL_LEVEL=fun-05`, options `BL_SCALE=3`, `BL_GRID=40`, `BL_THEME=bavarian` |
 | [`tests/tools/retime-replays.test.ts`](tests/tools/retime-replays.test.ts) | After a rule change in `src/sim`, move each replay click to the tick where its lemming stands where it stood under the old rules; `BL_RETIME=fun-05 BL_OLD_SRC=/tmp/old-rules/src npm run replays:retime` (steps in the file header) |
 | same file, `npm run pieces:gallery` | Render every terrain shape and piece in every style to `docs/terrain-pieces.png` ([docs/terrain-pieces.md](docs/terrain-pieces.md)) |
@@ -180,8 +180,8 @@ npm ci
 ./localPipeline.sh
 ```
 
-Work follows [plan.md](plan.md): tick a task in the commit that finishes it, bump the version with
-`scripts/bump-version.sh`, keep `./localPipeline.sh` green, push. See [AGENTS.md](AGENTS.md).
+Work follows [docs/plan.md](docs/plan.md): tick a task in the commit that finishes it, bump the
+version with `scripts/bump-version.sh`, keep `./localPipeline.sh` green, push. See [AGENTS.md](AGENTS.md).
 
 ## Licence
 
@@ -192,4 +192,5 @@ Work follows [plan.md](plan.md): tick a task in the commit that finishes it, bum
 - State: v0.1.59; skills, level replays, version display and child-friendly controls are verified.
 - Check: `./localPipeline.sh --noRun`; include Docker with `BL_DOCKER=1`.
 - Run: `npm ci && npm run dev`. Regenerate browser captures with `npm run screenshots`.
-- Next: remaining original-layout and rating content in [plan.md](plan.md); 1.0 needs the owner.
+- Next: remaining original-layout and rating content in [docs/plan.md](docs/plan.md); 1.0 needs
+  the owner.

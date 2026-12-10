@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * A lemming is a plain record (architecture.md 6.4). Terms:
+ * A lemming is a plain record (docs/architecture.md 6.4). Terms:
  * - *action*: what the lemming does right now (walking, falling, digging, ...).
  * - *skill*: what the player can assign (climber, ..., digger); some skills start an action,
  *   climber and floater are permanent abilities (vision G-04).

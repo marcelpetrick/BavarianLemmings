@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * Settings and progress in the browser (vision L-02, architecture.md 9). Keys are versioned
+ * Settings and progress in the browser (vision L-02, docs/architecture.md 9). Keys are versioned
  * (`bl.v1.settings`, `bl.v1.progress`). Progress is written only when a level is finished.
  * Everything goes through `KeyValueStore`, so tests use a plain map and a broken or full browser
  * storage never stops the game.

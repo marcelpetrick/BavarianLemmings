@@ -35,7 +35,7 @@ export default defineConfig([
           patterns: [
             {
               group: ['**/render/**', '**/input/**', '**/audio/**', '**/ui/**', '**/theme/**', '**/i18n/**', '**/persist/**'],
-              message: 'src/sim must stay pure (architecture.md 5).',
+              message: 'src/sim must stay pure (docs/architecture.md 5).',
             },
           ],
         },

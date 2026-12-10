@@ -3,7 +3,7 @@
 
 /**
  * Every shipped level is valid, named in three languages, and proven solvable by its replay
- * (architecture.md 8; plan M6 definition of done).
+ * (docs/architecture.md 8; plan M6 definition of done).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

@@ -35,7 +35,7 @@ export interface SimEvent {
   readonly lemmingId?: number;
 }
 
-/** Inputs to the simulation: the only thing it receives from the player (architecture.md 11). */
+/** Inputs to the simulation: the only thing it receives from the player (docs/architecture.md 11). */
 export type Intent =
   | { readonly type: 'assign'; readonly lemmingId: number; readonly skill: Skill }
   | { readonly type: 'releaseRate'; readonly delta: number }

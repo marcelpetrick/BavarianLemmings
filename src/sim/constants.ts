@@ -16,7 +16,7 @@ const COMMUNITY = 'community behaviour descriptions (Lemmings Forums, lemmings m
 export const TICKS_PER_SECOND = constant('TICKS_PER_SECOND', 17, {
   unit: 'ticks/s',
   status: 'unverified',
-  source: 'community engines run the original logic at about 17 updates per second (vision.md sources, lf-fps)',
+  source: 'community engines run the original logic at about 17 updates per second (docs/vision.md sources, lf-fps)',
 });
 export const TICK_MS = constant('TICK_MS', 1000 / TICKS_PER_SECOND, {
   unit: 'ms',
@@ -95,7 +95,11 @@ export const SELECT_HALF_WIDTH = constant('SELECT_HALF_WIDTH', 5, { unit: 'px', 
 export const NUKE_TICKS_PER_LEMMING = constant('NUKE_TICKS_PER_LEMMING', 1, { unit: 'ticks', status: 'unverified', source: COMMUNITY });
 
 // Our conveniences (vision C-05, plan assumptions)
-export const FAST_FORWARD_FACTOR = constant('FAST_FORWARD_FACTOR', 4, { unit: 'x', status: 'design', source: 'plan.md assumptions, Q-D4' });
+export const FAST_FORWARD_FACTOR = constant('FAST_FORWARD_FACTOR', 4, {
+  unit: 'x',
+  status: 'design',
+  source: 'docs/plan.md assumptions, Q-D4',
+});
 
 /** Ticks between two spawns at a release rate (1..99). Higher rate, shorter gap. Unverified shape (plan M6.123). */
 export function spawnInterval(releaseRate: number): number {

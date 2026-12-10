@@ -3,7 +3,7 @@
 > Living document. Phase: **implementation; playable prototype v0.1.x** (30 Fun levels, both themes).
 > Owner: Marcel Petrick. Last update: 2026-10-11 (rounds A to D closed).
 > Companions: [architecture.md](architecture.md) (how), [plan.md](plan.md) (tasks),
-> [AGENTS.md](AGENTS.md) (rules).
+> [AGENTS.md](../AGENTS.md) (rules).
 
 ## 1. Vision
 
@@ -197,7 +197,7 @@ The proposal:
 
 ### 3.10 Process and quality (Q)
 
-Details are in [AGENTS.md](AGENTS.md). In short: atomic conventional commits, semver, a green
+Details are in [AGENTS.md](../AGENTS.md). In short: atomic conventional commits, semver, a green
 `localPipeline.sh` before every commit, coverage of at least 95 %, unit, integration and end-to-end
 tests, GitHub Actions that mirror the local pipeline, a Docker image on GHCR, and a README with badges
 and a real screenshot.

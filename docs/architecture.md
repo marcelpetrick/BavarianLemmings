@@ -299,7 +299,7 @@ theme is chosen in settings and remembered; switching it reloads assets, never t
 Terrain is composed from our own hand-drawn pieces, like the original's level format did with its
 own; the piece names are ours. As built (M6.126), the shapes are `rect`, `ellipse`, `polygon`
 (optional `rough`, `seed`), `blob` and `piece` with a name from the code-drawn library in
-`src/sim/pieces.ts`; [docs/terrain-pieces.md](docs/terrain-pieces.md) documents every parameter.
+`src/sim/pieces.ts`; [docs/terrain-pieces.md](terrain-pieces.md) documents every parameter.
 A JSON schema validates every level in the pipeline, and a
 "solvability" test runs a recorded replay for each shipped level (the replay is the proof that the
 level is solvable, and it is the regression test for the simulation).

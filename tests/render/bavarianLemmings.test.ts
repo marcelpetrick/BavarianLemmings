@@ -13,7 +13,7 @@ describe('BAVARIAN_LEMMING_ANIMATIONS', () => {
   });
 
   for (const name of LEMMING_ANIMATION_NAMES) {
-    it(`${name}: valid, and geometry and frame count equal to classic (V-10, architecture.md 7)`, () => {
+    it(`${name}: valid, and geometry and frame count equal to classic (V-10, docs/architecture.md 7)`, () => {
       const bavarian = BAVARIAN_LEMMING_ANIMATIONS[name];
       const classic = LEMMING_ANIMATIONS[name];
       expect(validateAnimation(bavarian)).toEqual([]);
