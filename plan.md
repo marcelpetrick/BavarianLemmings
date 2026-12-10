@@ -60,7 +60,7 @@ gantt
     section M6
     M6 content, all four ratings (124/161) :active, m6, after m5, 12h
     section M7
-    M7 delivery (9/12) :active, m7, after m6, 1h
+    M7 delivery (11/16) :active, m7, after m6, 2h
 ```
 
 <!-- gantt:end -->
@@ -505,6 +505,16 @@ a release at the end. Order:
 - [x] M7.11 (Q) After the first Pages deployment: set the repository homepage to the Pages URL.
 - [ ] M7.12 (P-01) Manual play-test in Firefox and Chrome of every rating before 1.0; findings as
       issues or plan tasks.
+
+### Maintenance round (2026-12-10)
+
+- [x] MT.01 (Q) Security: minimatch override 11.0.10 (GHSA-cf2h-pxjq-68xw), cross-spawn override
+      7.1.2 (GHSA-ghv9-86vm-4v8m, -m6qr-m48x-3xhh, -w3gc-668g-rf8f).
+- [x] MT.02 (Q) Coverage gate 99 % (lines, branches, functions, statements): edge-case tests;
+      `v8 ignore next` only on provably dead `??` arms.
+- [ ] MT.03 (Q) Measured line and branch coverage badges (Pages endpoint files); root documents
+      into `docs/`.
+- [ ] MT.04 (Q) Dependency update to the latest stable releases; release v0.1.x.
 
 ## Cross-cutting rules (apply in every milestone)
 

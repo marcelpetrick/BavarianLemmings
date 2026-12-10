@@ -98,3 +98,13 @@ describe('piece library (V-07)', () => {
       ).toBe(true);
   });
 });
+
+describe('pieces smaller than their drawing', () => {
+  it.each(PIECE_NAMES)('%s at 1x1 and 2x2 keeps every hint inside the raster', (name) => {
+    for (const size of [1, 2]) {
+      const raster = renderPiece(name, size, size, 7, false);
+      expect(raster.cells).toHaveLength(size * size);
+      expect([...raster.cells].every(validHint)).toBe(true);
+    }
+  });
+});

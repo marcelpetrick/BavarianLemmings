@@ -309,13 +309,16 @@ export function paintTerrain(terrain: Terrain, hints: Uint8Array, style: string)
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
       const i = y * width + x;
+      /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
       const flags = mask[i] ?? 0;
       if (flags === 0) continue;
+      /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
       const hint = hints[i] ?? HINT_NATURAL;
       if ((hint & HINT_FIXED) !== 0 || (flags & STEEL) !== 0) {
         colors[i] = hint & SLOT_BITS;
         continue;
       }
+      /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
       const info: TexelInfo = { x, y, depth: depth[i] ?? 0, under: under[i] ?? 0 };
       let slot = hint === HINT_NATURAL ? texture(info) : hint & SLOT_BITS;
       if (hint !== HINT_NATURAL && info.depth === 0) slot = SLOT.highlight;

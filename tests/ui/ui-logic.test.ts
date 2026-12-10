@@ -155,6 +155,9 @@ describe('session', () => {
     expect(session.viewX).toBe(level.width - 320);
     session.command({ type: 'zoom' });
     expect(session.visibleWidth).toBe(160);
+    session.command({ type: 'zoom' });
+    expect(session.visibleWidth).toBe(320);
+    session.command({ type: 'zoom' });
     expect(session.command({ type: 'menu' })).toBe(false);
   });
 

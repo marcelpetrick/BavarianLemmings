@@ -75,6 +75,7 @@ function inside(terrain: Terrain, x: number, y: number): boolean {
 export function flagsAt(terrain: Terrain, x: number, y: number): number {
   if (y < 0 || y >= terrain.height) return 0;
   if (x < 0 || x >= terrain.width) return SOLID | STEEL;
+  /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
   return terrain.mask[y * terrain.width + x] ?? 0;
 }
 

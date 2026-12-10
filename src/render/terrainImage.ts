@@ -22,6 +22,7 @@ export function slotColors(colors: TerrainColors): [number, number, number][] {
  */
 export function paintTerrainPixels(terrain: Terrain, colors: TerrainColors, data: Uint8ClampedArray): void {
   const rgb = slotColors(colors);
+  /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
   const fallback = rgb[5] ?? [0, 0, 0];
   for (let i = 0; i < terrain.colors.length; i += 1) {
     const slot = terrain.mask[i] === 0 ? 0 : (terrain.colors[i] ?? 0);

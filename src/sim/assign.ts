@@ -77,6 +77,7 @@ export function assignSkill(state: GameState, lemming: Lemming, skill: Skill): b
       lemming.bricksLeft = BUILDER_BRICKS;
       break;
     default:
+      /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
       setAction(lemming, TOOL_ACTION[skill] ?? 'walking');
   }
   emit(state, 'assign', lemming.x, lemming.y);

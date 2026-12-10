@@ -49,3 +49,21 @@ describe('explosion debris (M6.133)', () => {
     expect(debris.busy).toBe(false);
   });
 });
+
+describe('debris edge cases', () => {
+  it('an empty frame gives only sparks, centred on the anchor', () => {
+    const debris = new Debris(320, 160);
+    debris.burst(frame([]), 0, 0, palette, 40, 30);
+    expect(debris.particles).toHaveLength(SPARK_COUNT);
+    expect(debris.particles.every((p) => p.x === 40 && p.y === 30)).toBe(true);
+  });
+
+  it('a pixel exactly at the centre with no jitter still gets a finite velocity', () => {
+    const debris = new Debris(320, 160);
+    (debris as unknown as { random: () => number }).random = () => 0.5;
+    debris.burst(frame(['A']), 0, 0, palette, 10, 10);
+    const pixel = debris.particles.find((p) => p.life === Number.POSITIVE_INFINITY)!;
+    expect(Number.isFinite(pixel.vx)).toBe(true);
+    expect(pixel.vx).toBe(0);
+  });
+});

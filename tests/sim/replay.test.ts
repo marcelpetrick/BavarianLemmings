@@ -49,3 +49,25 @@ describe('determinism (G-12)', () => {
     expect(() => runReplay(level, { ...replay, levelId: 'fun-01' })).toThrow(/replay is for fun-01/);
   });
 });
+
+describe('hash coverage of the global flags', () => {
+  it('the hash changes when the level is being nuked', () => {
+    const a = createGame(level);
+    const before = hashState(a);
+    a.nuking = true;
+    expect(hashState(a)).not.toBe(before);
+  });
+
+  it('the hash covers climber and removed as separate bits', () => {
+    const a = createGame(level);
+    for (let i = 0; i < 60; i += 1) step(a);
+    const lemming = a.lemmings[0]!;
+    const plain = hashState(a);
+    lemming.climber = true;
+    const climber = hashState(a);
+    lemming.climber = false;
+    lemming.removed = true;
+    const removed = hashState(a);
+    expect(new Set([plain, climber, removed]).size).toBe(3);
+  });
+});

@@ -33,7 +33,7 @@ export default defineConfig({
         // and its gestures in input/touchGestures.ts, both unit tested; Playwright covers the DOM.
         'src/render/panel/touch.ts',
       ],
-      thresholds: { statements: 95, branches: 95, functions: 95, lines: 95 },
+      thresholds: { statements: 99, branches: 99, functions: 99, lines: 99 },
     },
   },
 });

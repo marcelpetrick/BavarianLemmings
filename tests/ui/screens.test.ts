@@ -56,6 +56,7 @@ describe('menus (V-08)', () => {
     expect(resultCommentKey(45, 50)).toBe('result.comment.close');
     expect(resultCommentKey(10, 50)).toBe('result.comment.lost');
     expect(cycle(['en', 'de', 'bar'], 'bar')).toBe('en');
+    expect(cycle([] as string[], 'en')).toBe('en');
     expect(cycle([1, 2], 3)).toBe(1);
   });
 

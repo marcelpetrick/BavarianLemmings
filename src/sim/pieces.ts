@@ -34,6 +34,7 @@ class Raster implements PieceRaster {
 
   get(x: number, y: number): number {
     if (x < 0 || y < 0 || x >= this.w || y >= this.h) return 0;
+    /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
     return this.cells[y * this.w + x] ?? 0;
   }
 

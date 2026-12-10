@@ -241,6 +241,7 @@ function polygonStencil(points: readonly Point[]): Stencil {
 function pieceStencil(x: number, y: number, raster: PieceRaster): Stencil {
   return {
     bounds: { x, y, w: raster.w, h: raster.h },
+    /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
     hintAt: (px, py) => raster.cells[(py - y) * raster.w + (px - x)] ?? 0,
   };
 }
@@ -262,6 +263,7 @@ function stencilOf(shape: TerrainShape): Stencil {
       };
     }
     case 'polygon': {
+      /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
       const [firstX, firstY] = shape.points[0] ?? [0, 0];
       return polygonStencil(roughenPolygon(shape.points, shape.rough ?? 0, seedOf(shape, firstX, firstY)));
     }

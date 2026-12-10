@@ -7,7 +7,7 @@
 # Every commit must pass this script, and GitHub Actions run exactly this script, so "green locally"
 # and "green in CI" mean the same thing. Steps are added as the project grows (see AGENTS.md):
 # today it checks documents, shell scripts, workflows, types, lint, unit/integration
-# tests with coverage >= 95 %, the build, end-to-end tests in Firefox and Chrome, and Docker.
+# tests with coverage >= 99 %, the build, end-to-end tests in Firefox and Chrome, and Docker.
 #
 # Usage:      ./localPipeline.sh [--noRun]
 #               --noRun  skip launching the game at the end (used by CI; nothing to launch yet)
@@ -78,7 +78,7 @@ npx --no-install prettier --check . || fail "prettier (run: npm run format)"
 step "Stylelint (CSS)"
 npx --no-install stylelint "src/**/*.css" || fail "stylelint"
 
-step "Unit and integration tests with coverage >= 95 % (vitest)"
+step "Unit and integration tests with coverage >= 99 % (vitest)"
 npx --no-install vitest run --coverage --reporter=dot || fail "tests or coverage"
 
 step "Build (vite)"

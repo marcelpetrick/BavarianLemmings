@@ -57,3 +57,32 @@ describe('exit, water and traps (G-09, G-10)', () => {
     expect(lemmings[1]?.removed).toBe(false);
   });
 });
+
+describe('trap timer without a stored entry', () => {
+  it('a trap with no ready tick yet (old saved state) is ready at once', () => {
+    const flat = [
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '####################',
+    ];
+    const state = stateWith(terrainFromArt(flat), [lemmingAt(12, 15)], [{ type: 'trap', x: 10, y: 10, w: 4, h: 6, kind: 'squasher' }]);
+    state.trapReadyTick = [];
+    step(state);
+    expect(state.events.map((e) => e.type)).toContain('trap');
+    expect(state.trapReadyTick.some((t) => t === state.tick + TRAP_CYCLE_TICKS)).toBe(true);
+  });
+});

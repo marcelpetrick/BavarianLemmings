@@ -123,6 +123,7 @@ export class PlayfieldGestures {
   }
 
   private panPoints(): [Point, Point] {
+    /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
     return this.panIds.map((id) => this.fingers.get(id) ?? { x: 0, y: 0 }) as [Point, Point];
   }
 

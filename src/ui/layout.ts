@@ -133,6 +133,7 @@ export function computeTouchLayout(viewportWidth: number, viewportHeight: number
   const landscape = viewportWidth >= viewportHeight;
   const unitHeight = PLAYFIELD_HEIGHT + TOUCH_BAR_HEIGHT;
   const sideColumns = 2 * TOUCH_COLUMNS.landscape;
+  /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
   const rowsPerSide = (TOUCH_BUTTON_GROUPS[0]?.length ?? 0) / TOUCH_COLUMNS.landscape;
   let scale: number;
   let button: number;

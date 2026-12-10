@@ -136,7 +136,7 @@ BL_DOCKER=1 ./localPipeline.sh --noRun  # also build and smoke-test the Docker i
 2. REUSE compliance (SPDX headers), Markdown lint, shellcheck, actionlint.
 3. Plan covers every vision ID, original-game constants have provenance, translations complete.
 4. Type check (`tsc`), ESLint, Prettier, Stylelint.
-5. Unit and integration tests (Vitest) with coverage of at least 95 %.
+5. Unit and integration tests (Vitest) with coverage of at least 99 % (lines, branches, functions, statements).
 6. Production build (Vite).
 7. End-to-end tests in Chromium, desktop and tablet emulation (Playwright), against the
    production build. Firefox is play-tested by hand (`BL_E2E_FIREFOX=1` adds it to the suite).

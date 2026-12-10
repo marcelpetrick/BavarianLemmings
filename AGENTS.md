@@ -75,7 +75,9 @@ Nothing is believed, everything is checked by a test or a pipeline step that a s
 - **Pipeline checks** for everything that is not code: Markdown, shell scripts, workflows, SPDX
   headers, translations complete, assets attributed, sprite-sheet geometry equal across themes,
   unverified constants listed, every vision ID covered by a plan task, Docker image serves the game.
-- **Coverage at least 95 %** (lines, branches, functions); `src/sim` at 100 % lines.
+- **Coverage at least 99 %** (lines, branches, functions, statements); `src/sim` at 100 % lines.
+  A `v8 ignore next` is allowed only on a provably dead `??` arm (the index is in range; the
+  fallback only satisfies `noUncheckedIndexedAccess`), with that reason in the comment.
 - A feature without its test is not done. A fix without a regression test is not done.
 - Facts about the original game are `constant()`s with a source and a status; `unverified` ones
   are listed by the pipeline until a documented source confirms them.

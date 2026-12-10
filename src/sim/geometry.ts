@@ -106,6 +106,7 @@ export function roughenPolygon(points: readonly Point[], rough: number, seed: nu
   if (rough <= 0) return [...points];
   const result: Point[] = [];
   points.forEach((start, index) => {
+    /* v8 ignore next -- unreachable ?? arm: the index is in range by construction; the fallback only satisfies noUncheckedIndexedAccess */
     const end = points[(index + 1) % points.length] ?? start;
     result.push(start);
     const dx = end[0] - start[0];
