@@ -8,7 +8,7 @@
 # Build: docker build -t bavarianlemmings .
 # Run:   docker run --rm -p 8080:80 bavarianlemmings   then open http://localhost:8080
 
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-fund --no-audit
