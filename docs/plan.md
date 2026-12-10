@@ -60,7 +60,7 @@ gantt
     section M6
     M6 content, all four ratings (124/161) :active, m6, after m5, 12h
     section M7
-    M7 delivery (12/16) :active, m7, after m6, 2h
+    M7 delivery (13/16) :active, m7, after m6, 1h
 ```
 
 <!-- gantt:end -->
@@ -514,7 +514,7 @@ a release at the end. Order:
       `v8 ignore next` only on provably dead `??` arms.
 - [x] MT.03 (Q) Measured line and branch coverage badges (Pages endpoint files); root documents
       into `docs/`.
-- [ ] MT.04 (Q) Dependency update to the latest stable releases; release v0.1.x.
+- [x] MT.04 (Q) Dependency update to the latest stable releases; released as v0.1.109 (d2a2b90).
 
 ## Cross-cutting rules (apply in every milestone)
 
